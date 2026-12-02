@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "feed-check: Freshness and completeness checks for the data feeds behind dashboards and models"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/MdNurHasanMamun/feed-check"
+authors:
+  - family-names: "Mamun"
+    given-names: "Md Nur Hasan"
+keywords:
+  - data-quality
+  - data-freshness
+  - monitoring
+  - manufacturing
+  - nist-ai-rmf

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "feed-check"
+version = "0.1.0"
+description = "Freshness and completeness checks for the data feeds behind dashboards and models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Md Nur Hasan Mamun"}]
+keywords = ["data-quality", "data-freshness", "monitoring", "manufacturing", "nist-ai-rmf"]
+dependencies = ["pandas>=2.0", "numpy>=1.24", "pyyaml>=6.0"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Manufacturing",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Repository = "https://github.com/MdNurHasanMamun/feed-check"
+
+[project.scripts]
+feed-check = "feed_check.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
