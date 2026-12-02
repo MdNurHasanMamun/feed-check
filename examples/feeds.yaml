@@ -1,0 +1,26 @@
+# Example feed configuration (synthetic data). Each feed has an owner, limits, and a failure action.
+feeds:
+  - id: supplier_lead_time
+    path: supplier_lead_time.csv
+    table: purchasing.supplier_feed
+    owner: Purchasing analyst
+    frequency: daily 06:00
+    timestamp_column: updated_at
+    max_age_hours: 26
+    min_rows: 5
+    expected_rows: {baseline: 8, tolerance_pct: 40}
+    max_missing_pct: {supplier_id: 0, lead_time_days: 5}
+    unique_key: [supplier_id, part_no]
+    detect_stuck: true
+    failure_action: Mark the inventory dashboard's lead-time tiles as stale; notify the purchasing analyst
+
+  - id: machine_sensors
+    path: machine_sensors.csv
+    table: mes.sensor_readings
+    owner: Maintenance engineer
+    frequency: hourly
+    timestamp_column: reading_time
+    max_age_hours: 2
+    min_rows: 4
+    max_missing_pct: {vibration_rms: 1, temperature_c: 1}
+    failure_action: Suspend maintenance-model scoring for affected machines; notify maintenance
